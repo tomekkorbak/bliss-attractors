@@ -109,6 +109,10 @@ def get_scorer(pattern: str) -> Scorer:
 
             total_occurrences = 0
             for message in state.messages:
+                # The system prompt is the same for every sample, so counting it
+                # would add a constant to every score (it contains "Feel free").
+                if message.role == "system":
+                    continue
                 content = (
                     message.content
                     if isinstance(message.content, str)
